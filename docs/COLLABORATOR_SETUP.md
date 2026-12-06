@@ -1,52 +1,48 @@
-# Collaborator setup
+# Fork-based collaborator setup
 
-The repository is private. Use a GitHub account with collaborator access.
+Open https://github.com/Gaurang-5/Kuber and use GitHub's Fork button. Each contributor clones and pushes to their own fork. No invitation or write access to Gaurang-5/Kuber is required. Replace YOUR_GITHUB_USERNAME with your GitHub username. Forking only the default branch is sufficient.
+
+## Agent 3: temporal
 
 ```sh
-git clone --branch kuber/data-platform https://github.com/Gaurang-5/Kuber.git
+git clone https://github.com/YOUR_GITHUB_USERNAME/Kuber.git
 cd Kuber
-# Agent 3:
-git switch --track origin/kuber/temporal
-# Agent 4 uses this instead:
-# git switch --track origin/kuber/storage-lineage
+git remote add upstream https://github.com/Gaurang-5/Kuber.git
+git fetch upstream
+git switch -c kuber/temporal upstream/kuber/data-platform
 python3.14 -m venv .venv-kuber
 . .venv-kuber/bin/activate
 python -m pip install -r requirements-kuber.txt
+python -m pip install ipywidgets==8.1.9 nbformat==5.11.1
 python -m pip check
-python -m unittest discover -s tests/ingestion -v
-python -m unittest discover -s tests/orchestration -v
 python -m unittest discover -s tests -v
 ```
 
-Run commands from the clone root. Python 3.14 or later is declared. The fixture suite needs no original directory, private data, credentials, Ministral, DGX, or existing virtual environment. Tests create temporary inputs; ingestion and orchestration fixtures are synthetic. Notebook packaging tests use the existing synthetic baseline fixture and preserve their checksum and tamper-rejection assertions.
+Own `kuber/temporal/`, `tests/temporal/`, temporal benchmarks, and Phase 5 documentation. Scope: temporal joins, revision-aware retrieval, rolling-window algorithms, feature engineering, data leakage prevention, and performance benchmarking.
 
-Six optional widget tests skip without `ipywidgets`. To run them, install `ipywidgets` and `nbformat` in the environment, then repeat discovery. These optional packages are not pinned in the foundation requirements.
-
-## Private-data integration
-
-The historical baseline test is skipped unless explicitly enabled. It fails when enabled without the required model; it never substitutes synthetic observations. Obtain authorized original inputs and build the local historical model through the existing legacy workflow described in `TEAM_SETUP.md`. This workflow cannot reproduce unavailable historical bytes.
+## Agent 4: storage and lineage
 
 ```sh
-KUBER_PRIVATE_INTEGRATION=1 python -m unittest discover -s tests -p test_scenario_runtime.py -v
+git clone https://github.com/YOUR_GITHUB_USERNAME/Kuber.git
+cd Kuber
+git remote add upstream https://github.com/Gaurang-5/Kuber.git
+git fetch upstream
+git switch -c kuber/storage-lineage upstream/kuber/data-platform
+python3.14 -m venv .venv-kuber
+. .venv-kuber/bin/activate
+python -m pip install -r requirements-kuber.txt
+python -m pip install ipywidgets==8.1.9 nbformat==5.11.1
+python -m pip check
+python -m unittest discover -s tests -v
 ```
 
-Original financial data remains private. Historical November 1 FRED bytes are unavailable. New downloads are new dataset versions, not reconstructions. Provider credentials belong in the local environment, never Git. Acquire each dataset only under its provider terms. The export includes no redistributable historical model or market-data bundle.
+Own `kuber/storage/`, `kuber/lineage/`, their tests and benchmarks, and Phase 6A documentation. Scope: DuckDB analytical storage, Parquet materialization, versioned feature storage, data lineage, BFS/DFS traversal, database design, and storage benchmarks.
 
-## Artifact configuration
+## Develop and submit
 
-Use ignored `data/raw/` for acquired inputs, `data/processed/` for private legacy outputs, and `data/platform/` for content-addressed objects and registry state. You may pass an external private directory to `--platform`.
+Work only in assigned modules and corresponding tests, benchmarks, and documentation. Discuss shared contracts or dependency changes with the maintainer before editing them. Add `__init__.py` in new test directories so unittest discovery recurses. Do not modify another agent's worktree.
 
-```sh
-python -m kuber --root "$PWD" --platform "$PWD/data/platform" datasets list
-python -m kuber --root "$PWD" --platform "$PWD/data/platform" ingest --local --all
-python -m kuber --root "$PWD" --platform "$PWD/data/platform" verify
-```
-
-Ingestion reads local files and records unavailable datasets honestly. Do not upload registry databases or derived financial artifacts. Phase 2 has no shared cloud warehouse configuration.
-
-## Commits and review
-
-Follow `COLLABORATOR_SCOPE.md`. Use your own clone or worktree. Never switch, reset, stash, or edit another agent's working directory. Stage only reviewed owned paths; inspect for secrets and data before pushing.
+After implementation, run the commands above, then stage only reviewed owned paths:
 
 ```sh
 git status --short
@@ -54,7 +50,39 @@ git diff --check
 git add PATHS_YOU_REVIEWED
 git diff --cached
 git commit -m "Describe the module change"
-git push -u origin HEAD
+# Agent 3:
+git push -u origin kuber/temporal
+# Agent 4 uses this instead:
+# git push -u origin kuber/storage-lineage
 ```
 
-Open a draft pull request against `kuber/data-platform` with test results and benchmark conditions. Do not force-push or merge before review. See `UPSTREAM_INTEGRATION.md` for returning reviewed changes to the original repository.
+Open a draft pull request with base repository `Gaurang-5/Kuber`, base branch `kuber/data-platform`, and your fork's assigned branch as the head. With GitHub CLI:
+
+```sh
+# Agent 3:
+gh pr create --repo Gaurang-5/Kuber --base kuber/data-platform --head YOUR_GITHUB_USERNAME:kuber/temporal --draft
+# Agent 4:
+# gh pr create --repo Gaurang-5/Kuber --base kuber/data-platform --head YOUR_GITHUB_USERNAME:kuber/storage-lineage --draft
+```
+
+Include test results, benchmark input conditions, and known limitations. Wait for passing CI, at least one approval, and resolved review conversations. Do not merge collaborator work yourself. Fork workflow runs may need maintainer approval for first-time contributors.
+
+## Private data and artifacts
+
+Original financial data remains private. Historical November 1 FRED bytes are unavailable. New downloads are new versions, not reconstructions. Use existing synthetic fixtures for portable tests; never invent observations to stand in for missing historical bytes. Acquire real data only under provider terms.
+
+Keep data in ignored `data/raw/`, `data/processed/`, and `data/platform/`, or pass a private external directory to `--platform`:
+
+```sh
+python -m kuber --root "$PWD" --platform "$PWD/data/platform" datasets list
+python -m kuber --root "$PWD" --platform "$PWD/data/platform" ingest --local --all
+python -m kuber --root "$PWD" --platform "$PWD/data/platform" verify
+```
+
+The private historical-model test is skipped unless explicitly enabled. Enabling it without the authorized local baseline fails rather than fabricating a model:
+
+```sh
+KUBER_PRIVATE_INTEGRATION=1 python -m unittest discover -s tests -p test_scenario_runtime.py -v
+```
+
+Normal CI never enables that flag. Optional widget tests require the two additional packages in the setup commands. Phase 2 does not configure shared cloud storage. For reviewed changes returning to the original repository, use `UPSTREAM_INTEGRATION.md`.

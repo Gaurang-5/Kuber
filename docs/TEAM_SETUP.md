@@ -19,7 +19,7 @@ Free access does not automatically permit sharing downloaded data. Tiingo's free
 
 ## Share the repository
 
-The project is in the private [Gaurang-5/us-market-scenario-simulator](https://github.com/Gaurang-5/us-market-scenario-simulator) repository. The owner can open **Settings → Collaborators → Add people** and invite the other three GitHub usernames. Send teammates the repository link, not downloaded data files. [GitHub collaborator instructions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository).
+Kuber collaboration now uses public forks. Follow [collaborator setup](COLLABORATOR_SETUP.md); direct write access and collaborator invitations are not required.
 
 ## Each teammate's setup
 
