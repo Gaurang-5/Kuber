@@ -1,0 +1,17 @@
+[project]
+name = "kuber"
+version = "0.0.0"
+description = "KUBER Phase 2 ingestion and orchestration foundation."
+requires-python = ">=3.14"
+dependencies = [
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "scikit-learn==1.9.1",
+    "duckdb==2.0.1",
+    "pyarrow==26.0.1",
+    "xlrd==2.0.2",
+    "openpyxl==3.1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]

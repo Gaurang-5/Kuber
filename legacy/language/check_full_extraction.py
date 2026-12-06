@@ -1,0 +1,1 @@
+../../scripts/check_full_extraction.py

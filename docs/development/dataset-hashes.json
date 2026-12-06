@@ -1,0 +1,170 @@
+{
+  "processed": {
+    "data/processed/baseline_metrics.csv": {
+      "sha256": "25fc873fc185de7ba5337236f01dbf23893d15679373fbb7068fef09bfdda5d7",
+      "bytes": 3743
+    },
+    "data/processed/baseline_model.json": {
+      "sha256": "fcbc3f3760f7027936bc858347c8e1fb76bcd3731dba6640378abc4c4e22da0a",
+      "bytes": 62352
+    },
+    "data/processed/baseline_predictions.csv": {
+      "sha256": "0508c2e0fc324ddc2ed046a807089c2e3fabce144629d45a6ade947957573276",
+      "bytes": 5598716
+    },
+    "data/processed/context_manifest.json": {
+      "sha256": "5656b709f8281791af34f8d4d0c01351c483a34682b74680ba5de712cd69f04d",
+      "bytes": 1533
+    },
+    "data/processed/etf_prices_daily_1999_present.csv": {
+      "sha256": "36f76ed18e14a5a57166401e8db26dc4b2b46b0830db2ec362537a708de41fcf",
+      "bytes": 2569592
+    },
+    "data/processed/fdic_failed_banks_2000_present.csv": {
+      "sha256": "eb70b818a5ce9951a6f63f5360814ab90f3f971f6e9b3716dce37ddebc087127",
+      "bytes": 47010
+    },
+    "data/processed/final_data_audit.json": {
+      "sha256": "2e2d839b3cdb9ae8197eb3299949666c4a82e9d97c321edbb4bb3b6b637385d2",
+      "bytes": 2684
+    },
+    "data/processed/fred_DCOILWTICO.csv": {
+      "sha256": "1106cd1bb593149fbd6bcfdaf46491bfb92a497aa741cca2c0c40666591f69d7",
+      "bytes": 187043
+    },
+    "data/processed/fred_DGS10.csv": {
+      "sha256": "10bc9444ae071b0c642e9d906ca228f79ce986d717fafac91653f3f00073ef9c",
+      "bytes": 286456
+    },
+    "data/processed/fred_VIXCLS.csv": {
+      "sha256": "3696649c3bc104a161d159f67f9e94ab7fa418e4a20721afd98eb47ec73a6455",
+      "bytes": 171738
+    },
+    "data/processed/french_10_industries_daily_1926_present.csv": {
+      "sha256": "b0eb19fc81776827504f5a946f77d82b54247ac04657674d21e59aa6c8d72061",
+      "bytes": 2252483
+    },
+    "data/processed/french_market_daily_1926_present.csv": {
+      "sha256": "57f52ea407e0eac2434ba7a18b459acd1a3e681cbf55d3e1df6d56b4d8481a29",
+      "bytes": 1255862
+    },
+    "data/processed/gpr_monthly_1900_present.csv": {
+      "sha256": "19826d6ecf09c5f28578b10f31373fc66b2f184984a2a202529d5424a40554da",
+      "bytes": 126995
+    },
+    "data/processed/housing_starts_monthly_1959_present.csv": {
+      "sha256": "a75009e7890e099f2e22cff3a976811433d562a1d1682de6468cc55890109a86",
+      "bytes": 15799
+    },
+    "data/processed/manifest.json": {
+      "sha256": "fe58947544aae4606f4869997254005fe26fe181125174facc067e938ba365d2",
+      "bytes": 2909
+    },
+    "data/processed/numerical_candidate_report.json": {
+      "sha256": "57f0ffd1a7c049c3b602c449dcff7df2595297129470e38ec75ab6a695192327",
+      "bytes": 6122
+    },
+    "data/processed/release_model.json": {
+      "sha256": "993b6e02c5318847a675ea8722c9f7e224770e8598da0ab5c404a2a6b2e3bbeb",
+      "bytes": 65376
+    },
+    "data/processed/release_model_report.json": {
+      "sha256": "d049000207530fec4e5243cb3408118f8d95a7998455a0dfa001934c1e9aa629",
+      "bytes": 13296
+    },
+    "data/processed/scenario_response_daily.csv": {
+      "sha256": "3d31123ee357a36afca3cf23192f4e7ca42d20a1dcab9d4832594fc43811c78f",
+      "bytes": 9167755
+    },
+    "data/processed/scenario_response_quality.json": {
+      "sha256": "52bd01fc5aeed13cd1b29381efcb047ada08f183b9bf3108666f4beecd89bd05",
+      "bytes": 1663
+    },
+    "data/processed/shiller_monthly_1900_present.csv": {
+      "sha256": "4b7ff2c4c2d34f6c21b80bae661d45fc23e2dad3cf73868dc96ce2ec443939ec",
+      "bytes": 98223
+    },
+    "data/processed/tiingo_etf_download_coverage.csv": {
+      "sha256": "732f5f6f1d667ea8c59cca60d59d377a33b58bd91c992bf43bd71e0f6b7ae1d2",
+      "bytes": 704
+    },
+    "data/processed/tiingo_etf_prices_manifest.json": {
+      "sha256": "360c1a1cbf45fe84c05f1cc0f3788cd62db9c617688d59f9a61c95fe44ec63d0",
+      "bytes": 826
+    },
+    "data/processed/tiingo_etf_public_coverage.csv": {
+      "sha256": "3cf80b2cefb0e3e3cf681ff1d99b60bc93858980b47a8b596f02e440f77ec741",
+      "bytes": 301
+    },
+    "data/processed/tiingo_etf_public_coverage_manifest.json": {
+      "sha256": "d17af5d184f36e5db749621e4b31331dc18ee127080d0a0ceb72b12f9ef1e1d7",
+      "bytes": 343
+    }
+  },
+  "raw": {
+    "data/raw/census_housing_starts.xlsx": {
+      "sha256": "a93609dae2df76749528177e6cce207a07074caa91d9a7a1c96426b0b8dfd55f",
+      "bytes": 193652
+    },
+    "data/raw/fdic_failed_banks.csv": {
+      "sha256": "1e9c31465649f5f045b0026412521c8dc1cb0496206ec60f07c3604645899206",
+      "bytes": 46300
+    },
+    "data/raw/fred_DCOILWTICO.csv": {
+      "sha256": "ac63b46195f29dece8ff7e87a756740e4acc3915c4fade329d38ef591b4e0fe0",
+      "bytes": 176390
+    },
+    "data/raw/fred_DGS10.csv": {
+      "sha256": "81f894afc4496b080130206fb53b3071f53cebae54169d39a9d6c432593621ac",
+      "bytes": 269535
+    },
+    "data/raw/fred_VIXCLS.csv": {
+      "sha256": "1ea185e0712568d3c83ba416aa5ce705d87c54db42a8ba5e278207db6d4b4da4",
+      "bytes": 162122
+    },
+    "data/raw/french_10_industries_daily.zip": {
+      "sha256": "4c79bad80b6f4eee9d08e649ce223d1c51aadd65043b65baca50b54981d38d25",
+      "bytes": 934949
+    },
+    "data/raw/french_factors_daily.zip": {
+      "sha256": "96c23b88e651cbfff3740a53f8225e59ee39893371e96385a1d8125ec2cd9c89",
+      "bytes": 178326
+    },
+    "data/raw/gpr_export.xls": {
+      "sha256": "97af839913606a4bbf4315130b3b1d08d25e37398110c3d2207dc1179f9ff0eb",
+      "bytes": 2716160
+    },
+    "data/raw/shiller_ie_data.xls": {
+      "sha256": "98a54927942e842ec07ffe73000998e793953708c345b6b27bb363e9ada8366a",
+      "bytes": 1675264
+    },
+    "data/raw/tiingo_SPY_prices.json": {
+      "sha256": "5a51406e926e772256d0ec19ad8a94d18dfc8c0f2955336eaab8572e24bf0d9d",
+      "bytes": 1866426
+    },
+    "data/raw/tiingo_XLE_prices.json": {
+      "sha256": "69c8c39a9c99662faa97587caf79c750d5ff5c64aa066e785e32c18d7b482afe",
+      "bytes": 1766869
+    },
+    "data/raw/tiingo_XLF_prices.json": {
+      "sha256": "b3bb582395b3a4e3c53ec99cc927aaae7f5084908b566eff34d5dace7539b147",
+      "bytes": 1771954
+    },
+    "data/raw/tiingo_XLK_prices.json": {
+      "sha256": "14d9608e5389de05f3e1e5ab3f9e9647054daa33a743554686bee9d4965963f1",
+      "bytes": 1769054
+    },
+    "data/raw/tiingo_XLV_prices.json": {
+      "sha256": "8ad488d030dd5861f3c1c158e507ee40d6d5eee929dab01748f57c44dd5c2bdb",
+      "bytes": 1774673
+    },
+    "data/raw/tiingo_XLY_prices.json": {
+      "sha256": "b106343958fb10fb6586208eedb4e96ea9c814b94297403034638ab164c14149",
+      "bytes": 1770537
+    },
+    "data/raw/tiingo_supported_tickers.zip": {
+      "sha256": "6acf59440c32691b57153fe2b04119c52dcf491ce6e835979ab6f581bf03993e",
+      "bytes": 798994
+    }
+  }
+}

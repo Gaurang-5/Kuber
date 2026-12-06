@@ -1,0 +1,17 @@
+.venv*/
+__pycache__/
+*.pyc
+.env
+.env.*
+data/raw/
+data/processed/
+data/platform/
+outputs/
+artifacts/
+*.zip
+*.tar
+*.tar.gz
+*.safetensors
+*.pt
+*.pth
+.DS_Store

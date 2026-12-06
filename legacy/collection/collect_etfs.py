@@ -1,0 +1,1 @@
+../../scripts/collect_etfs.py

@@ -1,0 +1,1 @@
+../../scripts/evaluate_release_extraction.py

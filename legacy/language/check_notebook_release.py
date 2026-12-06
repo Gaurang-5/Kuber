@@ -1,0 +1,1 @@
+../../scripts/check_notebook_release.py

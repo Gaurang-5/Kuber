@@ -1,0 +1,1 @@
+../../scripts/build_event_drafts.py
